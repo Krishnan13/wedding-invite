@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<title>ವಿವಾಹ ಆಮಂತ್ರಣ - ಕೃಷ್ಣನ್ &amp; ಆಶಾ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Kannada:ital@0;1&family=Noto+Serif+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFCC80;
+    --paper-deep: #f6b95e;
+    --ink: #3d2418;
+    --muted: #6b3f24;
+    --accent: #8d2330;
+    --gold: #8a5a1c;
+    --line: rgba(109, 60, 18, 0.45);
+    --kn: 'Noto Serif Kannada', 'Tiro Kannada', 'Nirmala UI', 'Tunga', 'Kedage', serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    font-family: var(--kn);
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    position: relative;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .ornament {
+    position: absolute;
+    inset: 0.35in;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .ornament svg { width: 100%; height: 100%; display: block; }
+
+  .frame {
+    position: absolute;
+    inset: 1.0in 0.85in 1.3in 0.85in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .clipart-wrap {
+    width: 58%;
+    max-width: 3.4in;
+    margin: 0 auto 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .clipart-wrap::before {
+    content: "";
+    display: block;
+    padding-top: 26.07595%;
+  }
+  .clipart {
+    position: absolute;
+    left: -1.46835%;
+    top: -78.05825%;
+    width: 103.6962%;
+    max-width: none;
+    display: block;
+  }
+
+  .subtitle {
+    font-size: 23px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin: 2px 0 8px;
+    font-weight: 700;
+  }
+
+  .salutation {
+    font-size: 16.5px;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 4px 0 10px;
+    max-width: 6.4in;
+    line-height: 1.4;
+  }
+
+  .invite {
+    margin: 0 auto 16px;
+    max-width: 6.2in;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .names {
+    margin: 10px 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .name-line {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .parents-sub {
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .amp-kn {
+    font-size: 18px;
+    color: var(--accent);
+    margin: 6px 0 4px;
+    font-weight: 700;
+  }
+  .couple-amp {
+    display: block;
+    height: 1.0in;
+    width: auto;
+    margin: 10px auto 8px;
+    object-fit: contain;
+  }
+
+  .divider {
+    width: 3.2in;
+    height: 16px;
+    margin: 14px auto 8px;
+    display: block;
+    opacity: 0.85;
+  }
+
+  .details {
+    margin-top: 14px;
+    width: 6.0in;
+    border: 1px solid rgba(109, 60, 18, 0.28);
+    background: rgba(255, 255, 255, 0.18);
+    padding: 14px 18px;
+    text-align: left;
+    border-radius: 2px;
+  }
+  .events-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .event-col { text-align: center; }
+  .event-col + .event-col {
+    border-left: 1px dashed rgba(109, 60, 18, 0.35);
+    padding-left: 10px;
+  }
+  .event-title {
+    color: var(--accent);
+    font-size: 18px;
+    margin: 0 0 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .event-row {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 2px;
+  }
+  .event-row .k {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .event-row a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(109, 60, 18, 0.55);
+  }
+  .map-cta {
+    display: inline-block;
+    margin-top: 8px;
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid rgba(141, 35, 48, 0.5);
+    padding: 4px 12px;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  .closing {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .closing-line {
+    font-size: 16px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 6px;
+  }
+  .hosts {
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .hosts-place {
+    font-size: 15px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 4px 0 0;
+  }
+
+  @page { size: Letter portrait; margin: 0; }
+  @media print {
+    html, body { background: var(--paper); }
+    .page { box-shadow: none; page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- Ornamental non-straight decorative frame -->
+    <div class="ornament" aria-hidden="true">
+      <svg viewBox="0 0 800 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="788" height="988" rx="26" ry="26"
+              fill="none" stroke="#8a5a1c" stroke-width="1.3" />
+        <rect x="16" y="16" width="768" height="968" rx="22" ry="22"
+              fill="none" stroke="#8a5a1c" stroke-width="0.6" stroke-dasharray="1 4" />
+
+        <g stroke="#8a5a1c" stroke-width="1" fill="none" opacity="0.85">
+          <path d="M60 36 Q 80 22 100 36 T 140 36 T 180 36 T 220 36 T 260 36 T 300 36 T 340 36 T 380 36 T 420 36 T 460 36 T 500 36 T 540 36 T 580 36 T 620 36 T 660 36 T 700 36 T 740 36" />
+          <path d="M60 964 Q 80 950 100 964 T 140 964 T 180 964 T 220 964 T 260 964 T 300 964 T 340 964 T 380 964 T 420 964 T 460 964 T 500 964 T 540 964 T 580 964 T 620 964 T 660 964 T 700 964 T 740 964" />
+          <path d="M36 60 Q 22 80 36 100 T 36 140 T 36 180 T 36 220 T 36 260 T 36 300 T 36 340 T 36 380 T 36 420 T 36 460 T 36 500 T 36 540 T 36 580 T 36 620 T 36 660 T 36 700 T 36 740 T 36 780 T 36 820 T 36 860 T 36 900 T 36 940" />
+          <path d="M764 60 Q 778 80 764 100 T 764 140 T 764 180 T 764 220 T 764 260 T 764 300 T 764 340 T 764 380 T 764 420 T 764 460 T 764 500 T 764 540 T 764 580 T 764 620 T 764 660 T 764 700 T 764 740 T 764 780 T 764 820 T 764 860 T 764 900 T 764 940" />
+        </g>
+
+        <g fill="none" stroke="#8a5a1c" stroke-width="1.2" stroke-linecap="round">
+          <g transform="translate(28,28)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+          <g transform="translate(772,28) scale(-1,1)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+          <g transform="translate(28,972) scale(1,-1)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+          <g transform="translate(772,972) scale(-1,-1)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+        </g>
+
+        <g fill="none" stroke="#8a5a1c" stroke-width="1.1" stroke-linecap="round">
+          <g transform="translate(400,46)">
+            <path d="M-30 0 Q -15 -14 0 0 Q 15 -14 30 0" />
+            <circle cx="0" cy="-7" r="2.4" fill="#8a5a1c" />
+          </g>
+          <g transform="translate(400,954)">
+            <path d="M-30 0 Q -15 14 0 0 Q 15 14 30 0" />
+            <circle cx="0" cy="7" r="2.4" fill="#8a5a1c" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Content -->
+    <div class="frame">
+      <div class="clipart-wrap">
+        <img class="clipart" src="../assets/namam.png" alt="" />
+      </div>
+
+      <div class="subtitle">ವಿವಾಹ ಆಮಂತ್ರಣ</div>
+
+      <div class="salutation">ಶ್ರೀಮತಿ ಉಷಾ ರಂಗನ್ ಪಿ. ಹಾಗೂ ಶ್ರೀ ವಿಜಯರಂಗನ್ ಪಿ.ಆರ್. ದಾಸನು ಮಾಡುವ ವಿಜ್ಞಾಪನೆಗಳು</div>
+
+      <div class="invite">
+        ದೇವರ ಕೃಪೆ ಹಾಗೂ ಗುರು ಹಿರಿಯರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ, ಅಗಲ್ಪಾಡಿಯ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಅಮ್ಮನವರ ದಿವ್ಯ ಸನ್ನಿಧಿಯಲ್ಲಿ ನಮ್ಮ ಸುಪುತ್ರನ ವಿವಾಹ ಮಹೋತ್ಸವವನ್ನು ನೆರವೇರಿಸಲು ನಿಶ್ಚಯಿಸಲಾಗಿದೆ. ಈ ಶುಭ ಕಾರ್ಯಕ್ಕೆ ತಾವು ಸಕುಟುಂಬ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ, ನೂತನ ವಧುವರರನ್ನು ಹರಸಿ ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ವಿನಮ್ರವಾಗಿ ಪ್ರಾರ್ಥಿಸುತ್ತೇವೆ.
+      </div>
+
+      <div class="names">
+        <p class="name-line">ಚಿ. ಕೃಷ್ಣನ್ ವಿ. ಪಿ.</p>
+        <img class="couple-amp" src="../assets/couple.png" alt="" />
+        <p class="name-line">ಚಿ. ಸೌ. ಆಶಾ ಸಿ. ಎಚ್.</p>
+        <p class="parents-sub">(ಶ್ರೀಮತಿ ಶ್ರೀದೇವಿ ಹಾಗೂ ಶ್ರೀ ರಾಮಚಂದ್ರ ಭಟ್ ಅವರ ಸುಪುತ್ರಿ)<br>ನೀರ್ಚಾಲು, ಕಾಸರಗೋಡು</p>
+      </div>
+
+      <!-- Small decorative divider -->
+      <svg class="divider" viewBox="0 0 320 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#8a5a1c" stroke-width="1.1" stroke-linecap="round">
+          <path d="M10 9 Q 60 -2 110 9 Q 140 16 160 9 Q 180 2 210 9 Q 260 16 310 9" />
+          <circle cx="160" cy="9" r="2.6" fill="#8a5a1c" />
+          <circle cx="40" cy="9" r="1.6" fill="#8a5a1c" />
+          <circle cx="280" cy="9" r="1.6" fill="#8a5a1c" />
+        </g>
+      </svg>
+
+      <div class="details">
+        <div class="events-grid">
+          <div class="event-col">
+            <div class="event-title">ಸುಮುಹೂರ್ತ</div>
+            <p class="event-row"><span class="k">ದಿನಾಂಕ:</span> 18 ಜೂನ್ 2026, ಗುರುವಾರ</p>
+            <p class="event-row"><span class="k">ಸಮಯ:</span> ಬೆಳಿಗ್ಗೆ 08:30 ರಿಂದ 09:00</p>
+            <p class="event-row"><span class="k">ಸ್ಥಳ:</span>
+              <a href="https://maps.app.goo.gl/iP1LowC24CcqcL216">ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ದೇವಸ್ಥಾನ, ಅಗಲ್ಪಾಡಿ, ಕಾಸರಗೋಡು</a>
+            </p>
+            <a class="map-cta" href="https://maps.app.goo.gl/iP1LowC24CcqcL216">ನಕ್ಷೆ ತೆರೆಯಲು ಒತ್ತಿ</a>
+          </div>
+          <div class="event-col">
+            <div class="event-title">ಆರತಕ್ಷತೆ</div>
+            <p class="event-row"><span class="k">ದಿನಾಂಕ:</span> 21 ಜೂನ್ 2026, ಭಾನುವಾರ</p>
+            <p class="event-row"><span class="k">ಸಮಯ:</span> ಸಂಜೆ 7:00 ಗಂಟೆಯಿಂದ</p>
+            <p class="event-row"><span class="k">ಸ್ಥಳ:</span>
+              <a href="https://maps.app.goo.gl/ZBwTYgARomuvKd6x5">ದ್ವಾರಕಾನಾಥ್ ಭವನ್, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು</a>
+            </p>
+            <a class="map-cta" href="https://maps.app.goo.gl/ZBwTYgARomuvKd6x5">ನಕ್ಷೆ ತೆರೆಯಲು ಒತ್ತಿ</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

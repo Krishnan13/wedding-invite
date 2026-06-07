@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation - Krishnan &amp; Asha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;700&amp;family=Noto+Serif+Telugu:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFCC80;
+    --paper-deep: #f6b95e;
+    --ink: #3d2418;
+    --muted: #6b3f24;
+    --accent: #8d2330;
+    --gold: #8a5a1c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 2.5rem;
+    text-align: center;
+  }
+  .namam-wrap {
+    width: 14rem;
+    max-width: 80%;
+    margin: 0 auto 1rem;
+  }
+  .namam-wrap img {
+    width: 100%;
+    display: block;
+  }
+  .title {
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+  .names {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0.4rem 0 0.3rem;
+    line-height: 1.2;
+  }
+  .amp {
+    color: var(--accent);
+    font-style: italic;
+    margin: 0 0.3rem;
+  }
+  .date {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0;
+    font-style: italic;
+  }
+  .divider {
+    width: 7rem;
+    height: 1px;
+    background: rgba(109, 60, 18, 0.4);
+    margin: 1.6rem auto;
+  }
+  .pick-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 1rem;
+  }
+  .invitations {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .invite-link {
+    display: block;
+    padding: 0.9rem 1.25rem;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(141, 35, 48, 0.45);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    text-align: left;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .invite-link:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+  .invite-link:active {
+    transform: scale(0.99);
+  }
+  .invite-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 0.15rem;
+    line-height: 1.25;
+    font-family: 'Noto Serif Kannada', 'Noto Serif Telugu', Georgia, 'Times New Roman', serif;
+  }
+  .invite-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  .footer {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="namam-wrap">
+      <img src="assets/namam.png" alt="" />
+    </div>
+
+    <p class="title">Wedding Invitation</p>
+    <p class="names">Krishnan <span class="amp">&amp;</span> Asha</p>
+    <p class="date">18th June 2026 &middot; Kasaragod</p>
+
+    <div class="divider"></div>
+
+    <p class="pick-label">Open Invitation</p>
+
+    <div class="invitations">
+      <a class="invite-link" href="english/">
+        <p class="invite-title">Wedding Invitation</p>
+        <p class="invite-sub">English</p>
+      </a>
+      <a class="invite-link" href="kannada/">
+        <p class="invite-title">ವಿವಾಹ ಆಮಂತ್ರಣ</p>
+        <p class="invite-sub">Kannada</p>
+      </a>
+      <a class="invite-link" href="telugu/">
+        <p class="invite-title">వివాహ ఆహ్వాన పత్రిక</p>
+        <p class="invite-sub">Telugu</p>
+      </a>
+      <a class="invite-link" href="reception/">
+        <p class="invite-title">Wedding Reception</p>
+        <p class="invite-sub">21st June 2026 &middot; Bengaluru</p>
+      </a>
+    </div>
+
+    <p class="footer">Tap any card above to view.<br>Venue addresses are tappable &mdash; they open in Google Maps.</p>
+  </div>
+</body>
+</html>

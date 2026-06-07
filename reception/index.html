@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reception Card - Krishnan V P &amp; Asha C H</title>
+<style>
+  :root {
+    --paper: #FFCC80;
+    --paper-deep: #f6b95e;
+    --ink: #3d2418;
+    --muted: #6b3f24;
+    --accent: #8d2330;
+    --gold: #8a5a1c;
+    --line: rgba(109, 60, 18, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    position: relative;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  /* Decorative ornamental frame — non-straight, symmetric */
+  .ornament {
+    position: absolute;
+    inset: 0.35in;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .ornament svg { width: 100%; height: 100%; display: block; }
+
+  .frame {
+    position: absolute;
+    inset: 0.85in 0.85in 0.85in 0.85in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .clipart-wrap {
+    width: 58%;
+    max-width: 3.4in;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  .clipart-wrap::before {
+    content: "";
+    display: block;
+    padding-top: 26.07595%;
+  }
+  .clipart {
+    position: absolute;
+    left: -1.46835%;
+    top: -78.05825%;
+    width: 103.6962%;
+    max-width: none;
+    display: block;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  .parents, .bride-parents {
+    font-size: 21px;
+    line-height: 1.45;
+    margin: 0;
+    color: var(--ink);
+  }
+  .bride-place {
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .invite {
+    margin: 10px auto 14px;
+    max-width: 5in;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .label {
+    color: var(--accent);
+    font-size: 16px;
+    letter-spacing: 0.9px;
+    margin: 10px 0 6px;
+  }
+
+  .names { margin: 2px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .name-line {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .name-prefix-inline {
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  .amp {
+    font-size: 30px;
+    color: var(--accent);
+    font-style: italic;
+    margin: 2px 0;
+    line-height: 1;
+  }
+  .couple-amp {
+    display: block;
+    height: 1.05in;
+    width: auto;
+    margin: 6px auto 4px;
+    object-fit: contain;
+  }
+
+  .divider {
+    width: 3.2in;
+    height: 18px;
+    margin: 6px auto 10px;
+    display: block;
+    opacity: 0.85;
+  }
+
+  .details {
+    margin-top: 12px;
+    width: 5.2in;
+    border: 1px solid rgba(109, 60, 18, 0.28);
+    background: rgba(255, 255, 255, 0.18);
+    padding: 12px 18px;
+    text-align: left;
+    border-radius: 2px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(109, 60, 18, 0.28);
+  }
+  .row:last-child { border-bottom: none; }
+  .row .k {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-size: 13px;
+    padding-top: 3px;
+  }
+  .row .v {
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .venue-sub {
+    display: block;
+    font-size: 17px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .venue-link {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+  }
+
+  .concert-note {
+    margin: 14px auto 0;
+    max-width: 5in;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .concert-note-title {
+    color: var(--accent);
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    margin-bottom: 3px;
+  }
+  .concert-note-body {
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .map-link-wrap {
+    margin-top: 12px;
+    text-align: center;
+  }
+  .map-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid rgba(141, 35, 48, 0.45);
+    padding: 7px 16px;
+    font-size: 13px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  @page { size: Letter portrait; margin: 0; }
+  @media print {
+    html, body { background: var(--paper); }
+    .page { box-shadow: none; page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- Ornamental non-straight decorative frame -->
+    <div class="ornament" aria-hidden="true">
+      <svg viewBox="0 0 800 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Scalloped wavy border path (symmetric) -->
+          <pattern id="waveTop" x="0" y="0" width="40" height="12" patternUnits="userSpaceOnUse">
+            <path d="M0 6 Q 10 0 20 6 T 40 6" fill="none" stroke="#8a5a1c" stroke-width="1.1" />
+          </pattern>
+          <pattern id="dotTrail" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="8" r="1.3" fill="#8a5a1c" />
+          </pattern>
+        </defs>
+
+        <!-- Outer scalloped rectangle (rounded, not a straight line border) -->
+        <rect x="6" y="6" width="788" height="988" rx="26" ry="26"
+              fill="none" stroke="#8a5a1c" stroke-width="1.3" />
+
+        <!-- Secondary thin inner line offset for depth -->
+        <rect x="16" y="16" width="768" height="968" rx="22" ry="22"
+              fill="none" stroke="#8a5a1c" stroke-width="0.6" stroke-dasharray="1 4" />
+
+        <!-- Scalloped wave strips along each edge, inset -->
+        <g stroke="#8a5a1c" stroke-width="1" fill="none" opacity="0.85">
+          <!-- top wave -->
+          <path d="M60 36 Q 80 22 100 36 T 140 36 T 180 36 T 220 36 T 260 36 T 300 36 T 340 36 T 380 36 T 420 36 T 460 36 T 500 36 T 540 36 T 580 36 T 620 36 T 660 36 T 700 36 T 740 36" />
+          <!-- bottom wave -->
+          <path d="M60 964 Q 80 950 100 964 T 140 964 T 180 964 T 220 964 T 260 964 T 300 964 T 340 964 T 380 964 T 420 964 T 460 964 T 500 964 T 540 964 T 580 964 T 620 964 T 660 964 T 700 964 T 740 964" />
+          <!-- left wave (vertical) -->
+          <path d="M36 60 Q 22 80 36 100 T 36 140 T 36 180 T 36 220 T 36 260 T 36 300 T 36 340 T 36 380 T 36 420 T 36 460 T 36 500 T 36 540 T 36 580 T 36 620 T 36 660 T 36 700 T 36 740 T 36 780 T 36 820 T 36 860 T 36 900 T 36 940" />
+          <!-- right wave (vertical) -->
+          <path d="M764 60 Q 778 80 764 100 T 764 140 T 764 180 T 764 220 T 764 260 T 764 300 T 764 340 T 764 380 T 764 420 T 764 460 T 764 500 T 764 540 T 764 580 T 764 620 T 764 660 T 764 700 T 764 740 T 764 780 T 764 820 T 764 860 T 764 900 T 764 940" />
+        </g>
+
+        <!-- Corner floral flourishes (symmetric, mirrored) -->
+        <g fill="none" stroke="#8a5a1c" stroke-width="1.2" stroke-linecap="round">
+          <!-- top-left -->
+          <g transform="translate(28,28)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+          <!-- top-right (mirrored) -->
+          <g transform="translate(772,28) scale(-1,1)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+          <!-- bottom-left (mirrored vertically) -->
+          <g transform="translate(28,972) scale(1,-1)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+          <!-- bottom-right (mirrored both) -->
+          <g transform="translate(772,972) scale(-1,-1)">
+            <path d="M0 40 C 0 18 18 0 40 0" />
+            <path d="M8 42 Q 20 30 42 18" />
+            <circle cx="40" cy="0" r="2.2" fill="#8a5a1c" />
+            <circle cx="0" cy="40" r="2.2" fill="#8a5a1c" />
+            <path d="M18 26 q 4 -6 10 -6 q 6 0 6 6 q 0 6 -6 6 q -6 0 -10 -6 z" fill="#f0a347" stroke="#8a5a1c" stroke-width="0.8" />
+          </g>
+        </g>
+
+        <!-- Centered top and bottom ornamental motifs -->
+        <g fill="none" stroke="#8a5a1c" stroke-width="1.1" stroke-linecap="round">
+          <g transform="translate(400,46)">
+            <path d="M-30 0 Q -15 -14 0 0 Q 15 -14 30 0" />
+            <circle cx="0" cy="-7" r="2.4" fill="#8a5a1c" />
+          </g>
+          <g transform="translate(400,954)">
+            <path d="M-30 0 Q -15 14 0 0 Q 15 14 30 0" />
+            <circle cx="0" cy="7" r="2.4" fill="#8a5a1c" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Content -->
+    <div class="frame">
+      <div class="clipart-wrap">
+        <img class="clipart" src="../assets/namam.png" alt="" />
+      </div>
+
+      <div class="subtitle">Wedding Reception</div>
+
+      <p class="parents">Smt. Usha Rangan P. &amp; Sri Vijayarangan P.R.</p>
+
+      <div class="invite">
+        We cordially invite you and your family<br>
+        to celebrate the reception of our son
+      </div>
+
+      <div class="names">
+        <p class="name-line"><span class="name-prefix-inline">Chi ||</span>Krishnan V. P.</p>
+        <img class="couple-amp" src="../assets/couple.png" alt="" />
+        <p class="name-line"><span class="name-prefix-inline">Chi || Sow ||</span>Asha C. H.</p>
+      </div>
+
+      <div class="label">Daughter of</div>
+      <p class="bride-parents">Smt. Shridevi &amp; Sri Ramachandra Bhat</p>
+      <p class="bride-place">Neerchal, Kasaragod</p>
+
+      <!-- Small decorative divider (non-straight) -->
+      <svg class="divider" viewBox="0 0 320 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#8a5a1c" stroke-width="1.1" stroke-linecap="round">
+          <path d="M10 9 Q 60 -2 110 9 Q 140 16 160 9 Q 180 2 210 9 Q 260 16 310 9" />
+          <circle cx="160" cy="9" r="2.6" fill="#8a5a1c" />
+          <circle cx="40" cy="9" r="1.6" fill="#8a5a1c" />
+          <circle cx="280" cy="9" r="1.6" fill="#8a5a1c" />
+        </g>
+      </svg>
+
+      <div class="details">
+        <div class="row">
+          <div class="k">Date</div>
+          <div class="v">Sunday, 21st June 2026</div>
+        </div>
+        <div class="row">
+          <div class="k">Time</div>
+          <div class="v">7:00 PM onwards</div>
+        </div>
+        <div class="row">
+          <div class="k">Venue</div>
+          <div class="v">
+            <a class="venue-link" href="https://maps.app.goo.gl/ZBwTYgARomuvKd6x5">
+              Dwarakanath Bhavan
+              <span class="venue-sub">No. 50, K R Road, Basavanagudi,<br>Bengaluru - 560 004</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="concert-note">
+        <div class="concert-note-title">Classical Music concert by</div>
+        <div class="concert-note-body">Vidwan Dr B E Kamala Kumar and team</div>
+      </div>
+
+      <div class="map-link-wrap">
+        <a class="map-link" href="https://maps.app.goo.gl/ZBwTYgARomuvKd6x5">Click for Location</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
